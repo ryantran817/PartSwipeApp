@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--Done-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- Framework ListView (Android's built-in list; the JavaFX ListView
+         equivalent). Wired up with SavedPartsAdapter in SavedActivity. -->
+    <ListView
+        android:id="@+id/saved_list_view"
+        android:layout_width="290dp"
+        android:layout_height="500dp"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="62dp"
+        android:layout_marginTop="42dp"
+        android:background="@drawable/bg_box_darkgrey"
+        android:padding="10dp"
+        android:divider="@null"
+        android:dividerHeight="17dp" />
+
+    <LinearLayout
+        android:id="@+id/no_parts_view"
+        android:layout_width="290dp"
+        android:layout_height="166dp"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="62dp"
+        android:layout_marginTop="41dp"
+        android:orientation="vertical"
+        android:gravity="center">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/no_saved_parts_title"
+            android:textColor="#919191"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/no_saved_parts_subtitle"
+            android:textColor="#919191"
+            android:textSize="12.5sp" />
+
+    </LinearLayout>
+
+    <include layout="@layout/bottom_nav_bar" />
+
+</FrameLayout>

@@ -1,0 +1,6 @@
+id,name,price,vehicle fitment,condition,description,image path,isSaved
+1,BMW E46 Tail Lights,$120,"BMW E46 (1999-2005)",Used - Good Condition,"OEM tail lights in great condition",part_images/BMW_E46_Part.png,false
+2,Kawasaki Ninja 400 Head Lights,$80,"Ninja 400 (2018-2025)",Used - Fair Condition,"OEM tail lights in fair condition",part_images/Ninja400_Headlight_Part.png,false
+3,2000 Kawasaki Carburetor,$165,Kawasaki Vulcan,Used - Fair Condition,"Carburetor with minor wear",part_images/Kawasaki_Carb_Part.png,false
+4,2006 - 2010 K&N Suzuki Air Filter,$165,"Suzuki GSXR600",New,"GSXR600 air filter FROM FACTORY",part_images/Suzuki_Air_Filter_Part.png,false
+5,2019 - 2023 Front Strut w/ Coil Spring,$99,"Toyota Avalon",Used - Good Condition,"Near mint Avalon Front Strut",part_images/Front_Strut_Part.png,false

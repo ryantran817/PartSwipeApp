@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.partswipe"
+    android:versionCode="1"
+    android:versionName="1.0" >
+
+    <uses-sdk
+        android:minSdkVersion="24"
+        android:targetSdkVersion="34" />
+
+    <application
+        android:allowBackup="true"
+        android:debuggable="true"
+        android:extractNativeLibs="false"
+        android:label="PartSwipe"
+        android:supportsRtl="true" >
+
+        <!-- Fake phone home screen; tapping the app icon opens AppHome -->
+        <activity
+            android:name="com.partswipe.view.PhoneStartActivity"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="com.partswipe.view.AppHomeActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.partswipe.view.SwipingActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.partswipe.view.SavedActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.partswipe.view.PostActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.partswipe.view.ProfileActivity"
+            android:exported="false" />
+    </application>
+
+</manifest>

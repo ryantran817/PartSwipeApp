@@ -1,0 +1,37 @@
+plugins {
+    id 'com.android.application' version '8.5.0'
+}
+
+android {
+    namespace 'com.partswipe'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.partswipe"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    // res/ and assets/ live at the PROJECT ROOT (no app/ subfolder).
+    sourceSets {
+        main {
+            java.srcDirs = ['src/main/java']
+            res.srcDirs = ['res']
+            assets.srcDirs = ['assets']
+            manifest.srcFile 'src/main/AndroidManifest.xml'
+        }
+    }
+}
+
+dependencies {
+    // Intentionally EMPTY. Every layout uses only framework widgets
+    // (FrameLayout, LinearLayout, ListView, etc.) so the app builds with
+    // zero external libraries - no AAR resource merging, nothing to break.
+}
