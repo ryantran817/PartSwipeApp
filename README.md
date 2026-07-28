@@ -243,37 +243,6 @@ adb pull /sdcard/screen.png ~/dev/screen.png    # macOS/Linux
 
 ---
 
-## Replacing placeholder images
-
-`res/drawable/` contains PLACEHOLDER shape XMLs (`partswipe_logo.xml`,
-`green_check.xml`, `swipe_button.xml`, etc.) standing in for real artwork.
-For each one:
-
-```powershell
-# 1. Copy the real image in under the SAME NAME (any extension - png/jpg/webp all work)
-Copy-Item "C:\path\to\real_image.png" -Destination "C:\dev\PartSwipe\res\drawable\resource_name.png" -Force
-
-# 2. Confirm it actually copied (real file size, not 0 bytes)
-Get-Item "C:\dev\PartSwipe\res\drawable\resource_name.png" | Select-Object Name, Length
-
-# 3. Delete the placeholder XML of the same name, if one still exists
-Remove-Item "C:\dev\PartSwipe\res\drawable\resource_name.xml"
-```
-
-Drawable names must be lowercase, letters/numbers/underscores only (Android
-requirement) - rename before copying if your source file uses capitals or
-spaces. Android resolves `@drawable/resource_name` by name, not by
-extension, so the layout XML never needs to change when you swap a
-placeholder for a real image.
-
-Seed **part photos** (the images shown on individual listings, as opposed to
-UI chrome like buttons/icons) go in `assets/part_images/` instead, and are
-referenced from `assets/seed_data/parts.csv`'s `image` column as a relative
-path (e.g. `part_images/bmw_tail_lights.png`) rather than a `@drawable/`
-reference.
-
----
-
 ## Troubleshooting notes
 
 - **"No connected devices!"** - the emulator isn't running or hasn't
