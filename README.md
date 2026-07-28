@@ -31,10 +31,15 @@ project's development. A plain local path (`C:\dev\PartSwipe`,
 
 ## One-time setup
 
-You need the Android command-line tools (or Android Studio, which bundles
-them) and a JDK. Set `ANDROID_HOME` to your SDK location if it isn't already.
+Regardless of which IDE you use below, you need:
 
-Confirm your AVD exists:
+- A **JDK** (17 recommended)
+- The **Android SDK command-line tools** - either standalone, or bundled
+  inside Android Studio (installing Android Studio once, even if you don't
+  use it as your editor, is the easiest way to get these)
+- `ANDROID_HOME` set to your SDK location if it isn't already
+
+Confirm your AVD (emulator) exists:
 
 ```powershell
 # Windows (PowerShell)
@@ -54,16 +59,37 @@ line. Any recent phone-sized system image works.
 
 ## Build & run
 
+Pick whichever matches your setup. Android Studio is the smoothest since
+it's purpose-built for Android; IntelliJ and VS Code both work fine too but
+lean more on the command-line steps.
+
 ### Option A - Android Studio
 
 1. `File > Open` and select this folder.
 2. Let Gradle sync (first sync will download nothing external, since there
    are no dependencies - it should be fast).
 3. Pick your AVD from the device dropdown and hit Run (green triangle), or
-   just use the terminal commands below from Android Studio's built-in
-   Terminal tab.
+   just use the terminal commands from Option C below, in Android Studio's
+   built-in Terminal tab.
 
-### Option B - Command line (VS Code, or any plain terminal)
+### Option B - IntelliJ IDEA
+
+IntelliJ (Ultimate edition) can open and run Android projects directly via
+its bundled Android plugin - Community edition's Android support is
+limited, so the command-line route (Option C) is more reliable there.
+
+1. `File > Open` and select this folder.
+2. If prompted, enable the **Android** plugin: `Settings/Preferences >
+Plugins > search "Android" > Install/Enable`, then restart.
+3. Point IntelliJ at your SDK: `Settings/Preferences > Languages &
+Frameworks > Android SDK`, set it to the same SDK path as `ANDROID_HOME`.
+4. Let Gradle sync, then either use a generated Run configuration or fall
+   back to Option C's commands from IntelliJ's built-in Terminal tab.
+
+### Option C - VS Code, or any plain terminal
+
+This works from any editor - VS Code, a bare terminal, whatever - since it
+doesn't rely on IDE-specific Android tooling at all, just Gradle and `adb`.
 
 **Windows (PowerShell):**
 
@@ -90,6 +116,10 @@ cd ~/dev/PartSwipe
 (Windows uses `;` to chain commands regardless of the first one's exit code;
 macOS/Linux uses `&&` so the second only runs if the first succeeds - the
 practical effect while iterating is the same.)
+
+If you're using VS Code, installing the "Android iOS Emulator" or a Gradle
+extension can add convenience buttons, but neither is required - the
+`gradlew` commands above are all you actually need.
 
 ### Jumping straight to a screen
 
@@ -132,7 +162,7 @@ occasionally caches drawable bytes even when the file changed):
 
 # Start
 & "$env:ANDROID_HOME\emulator\emulator.exe" -avd PartSwipeEmulator
-# The app may appear as an android icon, pleae click on the icon to begin ^
+# The app may appear as an android icon, please click on the icon to begin ^
 
 # Wipe the emulator back to factory (clears ALL apps/photos, not just PartSwipe)
 & "$env:ANDROID_HOME\emulator\emulator.exe" -avd PartSwipeEmulator -wipe-data
@@ -243,37 +273,6 @@ adb pull /sdcard/screen.png ~/dev/screen.png    # macOS/Linux
 
 ---
 
-## Replacing placeholder images
-
-`res/drawable/` contains PLACEHOLDER shape XMLs (`partswipe_logo.xml`,
-`green_check.xml`, `swipe_button.xml`, etc.) standing in for real artwork.
-For each one:
-
-```powershell
-# 1. Copy the real image in under the SAME NAME (any extension - png/jpg/webp all work)
-Copy-Item "C:\path\to\real_image.png" -Destination "C:\dev\PartSwipe\res\drawable\resource_name.png" -Force
-
-# 2. Confirm it actually copied (real file size, not 0 bytes)
-Get-Item "C:\dev\PartSwipe\res\drawable\resource_name.png" | Select-Object Name, Length
-
-# 3. Delete the placeholder XML of the same name, if one still exists
-Remove-Item "C:\dev\PartSwipe\res\drawable\resource_name.xml"
-```
-
-Drawable names must be lowercase, letters/numbers/underscores only (Android
-requirement) - rename before copying if your source file uses capitals or
-spaces. Android resolves `@drawable/resource_name` by name, not by
-extension, so the layout XML never needs to change when you swap a
-placeholder for a real image.
-
-Seed **part photos** (the images shown on individual listings, as opposed to
-UI chrome like buttons/icons) go in `assets/part_images/` instead, and are
-referenced from `assets/seed_data/parts.csv`'s `image` column as a relative
-path (e.g. `part_images/bmw_tail_lights.png`) rather than a `@drawable/`
-reference.
-
----
-
 ## Troubleshooting notes
 
 - **"No connected devices!"** - the emulator isn't running or hasn't
@@ -287,3 +286,6 @@ reference.
 - **CSV edits not showing up in the app** - `assets/` is only copied to
   internal storage on first launch. Run `adb uninstall com.partswipe` to
   force a fresh copy after editing seed CSVs directly.
+- **IntelliJ Community can't find Android run options** - this is expected;
+  use the command-line steps in Option C instead of hunting for a Run
+  configuration.
