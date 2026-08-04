@@ -289,3 +289,9 @@ adb pull /sdcard/screen.png ~/dev/screen.png    # macOS/Linux
 - **IntelliJ Community can't find Android run options** - this is expected;
   use the command-line steps in Option C instead of hunting for a Run
   configuration.
+
+---
+
+## PartSwipe UML
+
+![PartSwipe UML](PartSwipeUML.png)
