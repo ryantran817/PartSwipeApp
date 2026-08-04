@@ -1,5 +1,18 @@
 # PartSwipe (CS3443)
 
+## Description
+
+PartSwipe is a native Android application that reimagines browsing for vehicle parts as a Tinder-style swipe experience. Users can swipe through a deck of part listings (vehicle type, condition, price, description, and photo), save the ones they're interested in, and post their own listings for sale. The app follows a strict Model-View-Controller architecture with all data persisted locally to CSV files — there is no backend, server, or network dependency, and no login/authentication flow (single local user).
+
+## Contributors
+
+- Ryan Tran
+- Sean Harrison
+- Jan Pfeiffer Dommaschk
+- Kenneth Acosta
+
+## MVC architecture:
+
 Native Android app (Android SDK + XML layouts), MVC architecture:
 
 - **Model** (`src/main/java/com/partswipe/model/`) - `Part`, `User`, `DataManager`.
@@ -289,6 +302,13 @@ adb pull /sdcard/screen.png ~/dev/screen.png    # macOS/Linux
 - **IntelliJ Community can't find Android run options** - this is expected;
   use the command-line steps in Option C instead of hunting for a Run
   configuration.
+
+---
+
+## Requirements
+
+- No internet access is required to build or run PartSwipe. All data is stored and read locally via CSV files seeded from `assets/seed_data/` — there is no backend, server, or network call anywhere in the app.
+- JDK 17 and the Android SDK command-line tools (see "One-time setup" above) are the only external requirements.
 
 ---
 
